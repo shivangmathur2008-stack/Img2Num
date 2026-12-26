@@ -10,6 +10,23 @@ Re-exports convenience utilities, high-level image-processing functions, and hel
 
 0.0.0
 
+## Interfaces
+
+- BilateralFilterOptions
+- BlackThresholdOptions
+- FindContoursOptions
+- GaussianBlurOptions
+- ImageToSvgOptions
+- InvertOptions
+- KMeansOptions
+- ThresholdOptions
+
+## Type Aliases
+
+- ColorSpace
+- KMeansResult
+- SvgResult
+
 ## Functions
 
 - bilateralFilter
@@ -18,5 +35,7 @@ Re-exports convenience utilities, high-level image-processing functions, and hel
 - gaussianBlur
 - imageToSvg
 - imageToUint8ClampedArray
+- invertImage
 - kmeans
 - terminateWasmModule
+- thresholdImage

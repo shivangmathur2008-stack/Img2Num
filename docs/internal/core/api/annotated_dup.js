@@ -4,6 +4,17 @@ var annotated_dup =
       [ "Coord", "structcontours_1_1Coord.html", null ],
       [ "PointID", "structcontours_1_1PointID.html", null ]
     ] ],
+    [ "fmt", null, [
+      [ "formatter< ImageLib::LABAPixel< NumberT > >", "structfmt_1_1formatter_3_01ImageLib_1_1LABAPixel_3_01NumberT_01_4_01_4.html", null ],
+      [ "formatter< ImageLib::LABPixel< NumberT > >", "structfmt_1_1formatter_3_01ImageLib_1_1LABPixel_3_01NumberT_01_4_01_4.html", null ],
+      [ "formatter< ImageLib::RGBAPixel< NumberT > >", "structfmt_1_1formatter_3_01ImageLib_1_1RGBAPixel_3_01NumberT_01_4_01_4.html", null ],
+      [ "formatter< ImageLib::RGBPixel< NumberT > >", "structfmt_1_1formatter_3_01ImageLib_1_1RGBPixel_3_01NumberT_01_4_01_4.html", null ]
+    ] ],
+    [ "gpu", null, [
+      [ "BindEntry", "structgpu_1_1BindEntry.html", "structgpu_1_1BindEntry" ],
+      [ "Buffer", "classgpu_1_1Buffer.html", "classgpu_1_1Buffer" ],
+      [ "Texture", "classgpu_1_1Texture.html", "classgpu_1_1Texture" ]
+    ] ],
     [ "ImageLib", null, [
       [ "Image", "classImageLib_1_1Image.html", null ],
       [ "LABAPixel", "structImageLib_1_1LABAPixel.html", null ],
@@ -21,9 +32,10 @@ var annotated_dup =
     [ "ColoredContours", "structColoredContours.html", null ],
     [ "ContoursResult", "structContoursResult.html", null ],
     [ "FilterParams", "structFilterParams.html", null ],
-    [ "GPU", "classGPU.html", null ],
+    [ "GPU", "classGPU.html", "classGPU" ],
     [ "Graph", "classGraph.html", "classGraph" ],
     [ "Node", "classNode.html", null ],
+    [ "NodeIdLess", "structNodeIdLess.html", null ],
     [ "Params", "structParams.html", null ],
     [ "Point", "structPoint.html", null ],
     [ "QuadBezier", "structQuadBezier.html", null ],

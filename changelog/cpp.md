@@ -6,25 +6,34 @@ URL: https://img2num.dev/changelog/cpp
 
 ## Latest Release
 
-**v0.2.0** - 2026-06-27 *(latest)*
+**v0.5.0** - 2026-12-18 *(latest)*
 ### ⚠ BREAKING CHANGES
 
-- **core:** prevent holes during SVG generation ( [#429](https://github.com/Ryan-Millard/Img2Num/issues/429) )
+- **threshold_image:**`quantize` (internal function) output values now map to bucket midpoints and will differ for existing callers. Since `threshold_image` calls `quantize` (), it is a breaking fix.
 
 ### 🐛 Bug Fixes
 
-- **ci:** add NPM_TOKEN to npm publish step so packages/js can authenticate and publish to the npm registry ( [2427d1d](https://github.com/Ryan-Millard/Img2Num/commit/2427d1d3c67b9ebafcbf3a5021ed335a3d0683fc) )
-- **core:** add guard against invalid num_thresholds, preventing division by zero ( [#445](https://github.com/Ryan-Millard/Img2Num/issues/445) ) ( [31eb2d1](https://github.com/Ryan-Millard/Img2Num/commit/31eb2d17811be70c092fdba8743eb9888c4f69c4) )
-- **core:** add MSVC support via conditional compiler directives — ( [2427d1d](https://github.com/Ryan-Millard/Img2Num/commit/2427d1d3c67b9ebafcbf3a5021ed335a3d0683fc) )
-- **core:** prevent holes during SVG generation ( [#429](https://github.com/Ryan-Millard/Img2Num/issues/429) ) ( [14e49f9](https://github.com/Ryan-Millard/Img2Num/commit/14e49f9a05496524e0190ddddf14283fbc907c0b) )
-- fix broken v0.1.0 release pipeline ( [#417](https://github.com/Ryan-Millard/Img2Num/issues/417) ) ( [2427d1d](https://github.com/Ryan-Millard/Img2Num/commit/2427d1d3c67b9ebafcbf3a5021ed335a3d0683fc) )
-- **packages/js:** support browser and node builds from shared Vite setup ( [#449](https://github.com/Ryan-Millard/Img2Num/issues/449) ) ( [0b2467c](https://github.com/Ryan-Millard/Img2Num/commit/0b2467c672474ef438f17ade91bfb7ed966632ca) )
-- **packages/py:** include third_party/ in sdist and disable example builds (IMG2NUM_BUILD_EXAMPLES=OFF) in CMake args so Python source distributions bundle all required dependencies ( [2427d1d](https://github.com/Ryan-Millard/Img2Num/commit/2427d1d3c67b9ebafcbf3a5021ed335a3d0683fc) )
-- replace C++20 designated initializers with C++17 compatible assignments ( [#448](https://github.com/Ryan-Millard/Img2Num/issues/448) ) ( [174b8a4](https://github.com/Ryan-Millard/Img2Num/commit/174b8a4b0c86bb62f929bae6e36a64896eba0f21) )
+- **threshold_image:** produce exactly `num_thresholds` levels per channel ( [#811](https://github.com/Ryan-Millard/Img2Num/issues/811) ) ( [7f5254f](https://github.com/Ryan-Millard/Img2Num/commit/7f5254fba244cf150960ddffbc9cf64adc3209d2) )
+
+### ⚡ Performance Improvements
+
+- **threshold_image:** precompute quantize results in a lookup table ( [#811](https://github.com/Ryan-Millard/Img2Num/issues/811) ) ( [7f5254f](https://github.com/Ryan-Millard/Img2Num/commit/7f5254fba244cf150960ddffbc9cf64adc3209d2) )
+
+### 🔧 Miscellaneous
+
+- **dawn:** build Dawn from one shared recipe in .versions/dawn.json ( [#715](https://github.com/Ryan-Millard/Img2Num/issues/715) ) ( [392209e](https://github.com/Ryan-Millard/Img2Num/commit/392209eee5d037bbefe75e1e26d81510bfeade20) )
+
+### ✅ Tests
+
+- **gpu:** port the shader lookup regression test to Catch2 ( [#853](https://github.com/Ryan-Millard/Img2Num/issues/853) ) ( [5ba70e7](https://github.com/Ryan-Millard/Img2Num/commit/5ba70e7c90af1b789b5b7ff68be9c431adc384a6) )
+- **threshold_image:** ensure it produces exactly num_thresholds levels per channel ( [#811](https://github.com/Ryan-Millard/Img2Num/issues/811) ) ( [7f5254f](https://github.com/Ryan-Millard/Img2Num/commit/7f5254fba244cf150960ddffbc9cf64adc3209d2) )
 View full release page
 
 ## All Releases
 
+- v0.5.0 - 2026-12-18
+- v0.4.0 - 2026-11-17
+- v0.3.0 - 2026-10-21
 - v0.2.0 - 2026-06-27
 - v0.1.0 - 2026-05-29
 View full consolidated changelog

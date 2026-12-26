@@ -1,4 +1,4 @@
-//#region src/imageToUint8ClampedArray.js
+// src/imageToUint8ClampedArray.js
 /**
 * @packageDocumentation
 * Convenience image conversion utility to ensure type compatibility with the library.
@@ -33,7 +33,7 @@
 * - `width`: Width of the image in pixels.
 * - `height`: Height of the image in pixels.
 *
-* @throws {Error} Will not throw in current implementation, but could reject if the image fails to load.
+* @throws {Error} The returned promise rejects with an `Error("Failed to load image")` if the file cannot be decoded as an image.
 *
 * @example
 * const fileInput = document.querySelector("#fileInput");
@@ -44,7 +44,6 @@
 *   console.log("Pixels:", pixels);
 * });
 *
-* @todo Add error handling for invalid or corrupt image files.
 * @variation Standard image file input
 */
 function imageToUint8ClampedArray(file) {
@@ -72,8 +71,7 @@ function imageToUint8ClampedArray(file) {
 		img.src = objectUrl;
 	});
 }
-//#endregion
-//#region \0@oxc-project+runtime@0.149.0/helpers/esm/typeof.js
+// \0@oxc-project+runtime@0.163.0/helpers/esm/typeof.js
 function _typeof(o) {
 	"@babel/helpers - typeof";
 	return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o) {
@@ -82,26 +80,23 @@ function _typeof(o) {
 		return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
 	}, _typeof(o);
 }
-//#endregion
-//#region \0@oxc-project+runtime@0.149.0/helpers/esm/toPrimitive.js
-function toPrimitive(t, r) {
+// \0@oxc-project+runtime@0.163.0/helpers/esm/toPrimitive.js
+function toPrimitive(t, e) {
 	if ("object" != _typeof(t) || !t) return t;
-	var e = t[Symbol.toPrimitive];
-	if (void 0 !== e) {
-		var i = e.call(t, r || "default");
+	var r;
+	if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+		var i = r.call(t, e || "default");
 		if ("object" != _typeof(i)) return i;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
-	return ("string" === r ? String : Number)(t);
+	return ("string" === e ? String : Number)(t);
 }
-//#endregion
-//#region \0@oxc-project+runtime@0.149.0/helpers/esm/toPropertyKey.js
+// \0@oxc-project+runtime@0.163.0/helpers/esm/toPropertyKey.js
 function toPropertyKey(t) {
 	var i = toPrimitive(t, "string");
 	return "symbol" == _typeof(i) ? i : i + "";
 }
-//#endregion
-//#region \0@oxc-project+runtime@0.149.0/helpers/esm/defineProperty.js
+// \0@oxc-project+runtime@0.163.0/helpers/esm/defineProperty.js
 function _defineProperty(e, r, t) {
 	return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
 		value: t,
@@ -110,8 +105,7 @@ function _defineProperty(e, r, t) {
 		writable: !0
 	}) : e[r] = t, e;
 }
-//#endregion
-//#region build-wasm/web/img2num.js
+// build-wasm/web/img2num.js
 async function createImg2NumModule(moduleArg = {}) {
 	var Module = moduleArg;
 	var ENVIRONMENT_IS_WEB = !!globalThis.window;
@@ -184,7 +178,7 @@ async function createImg2NumModule(moduleArg = {}) {
 		callRuntimeCallbacks(onPreRuns);
 	}
 	function initRuntime() {
-		wasmExports["ma"]();
+		wasmExports["Fa"]();
 	}
 	function postRun() {
 		var postRun = Module["postRun"];
@@ -279,8 +273,8 @@ async function createImg2NumModule(moduleArg = {}) {
 	var stackSave = () => _emscripten_stack_get_current();
 	var exceptionCaught = [];
 	var uncaughtExceptionCount = 0;
-	var INT53_MAX = 9007199254740992;
-	var INT53_MIN = -9007199254740992;
+	var INT53_MAX = 0x20000000000000;
+	var INT53_MIN = -0x20000000000000;
 	var bigintToI53Checked = (num) => num < INT53_MIN || num > INT53_MAX ? NaN : Number(num);
 	function ___cxa_begin_catch(ptr) {
 		ptr >>>= 0;
@@ -375,6 +369,20 @@ async function createImg2NumModule(moduleArg = {}) {
 	function ___cxa_find_matching_catch_3(arg0) {
 		arg0 >>>= 0;
 		return findMatchingCatch([arg0]);
+	}
+	function ___cxa_find_matching_catch_7(arg0, arg1, arg2, arg3, arg4) {
+		arg0 >>>= 0;
+		arg1 >>>= 0;
+		arg2 >>>= 0;
+		arg3 >>>= 0;
+		arg4 >>>= 0;
+		return findMatchingCatch([
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4
+		]);
 	}
 	var __Unwind_RaiseException = (ex) => {
 		throw ex;
@@ -473,7 +481,7 @@ async function createImg2NumModule(moduleArg = {}) {
 		}
 	};
 	var _emscripten_has_asyncify = () => 1;
-	var getHeapMax = () => 4294901760;
+	var getHeapMax = () => 0xffff0000;
 	var alignMemory = (size, alignment) => Math.ceil(size / alignment) * alignment;
 	var growMemory = (size) => {
 		var pages = (size - wasmMemory.buffer.byteLength + 65535) / 65536 | 0;
@@ -490,7 +498,7 @@ async function createImg2NumModule(moduleArg = {}) {
 		if (requestedSize > maxHeapSize) return false;
 		for (var cutDown = 1; cutDown <= 4; cutDown *= 2) {
 			var overGrownHeapSize = oldSize * (1 + .2 / cutDown);
-			overGrownHeapSize = Math.min(overGrownHeapSize, requestedSize + 100663296);
+			overGrownHeapSize = Math.min(overGrownHeapSize, requestedSize + 0x6000000);
 			if (growMemory(Math.min(maxHeapSize, alignMemory(Math.max(requestedSize, overGrownHeapSize), 65536)))) return true;
 		}
 		return false;
@@ -716,9 +724,7 @@ async function createImg2NumModule(moduleArg = {}) {
 			HEAPU32[ptr + 4 >>> 2 >>> 0] = length;
 		},
 		makeStringFromStringView: (stringViewPtr) => {
-			var ptr = HEAPU32[stringViewPtr >>> 2 >>> 0];
-			var length = HEAPU32[stringViewPtr + 4 >>> 2 >>> 0];
-			return UTF8ToString(ptr, length);
+			return UTF8ToString(HEAPU32[stringViewPtr >>> 2 >>> 0], HEAPU32[stringViewPtr + 4 >>> 2 >>> 0]);
 		},
 		makeStringFromOptionalStringView: (stringViewPtr) => {
 			var ptr = HEAPU32[stringViewPtr >>> 2 >>> 0];
@@ -756,8 +762,8 @@ async function createImg2NumModule(moduleArg = {}) {
 			var rowsPerImage = HEAPU32[ptr + 12 >>> 2 >>> 0];
 			return {
 				offset: readI53FromI64(ptr),
-				bytesPerRow: bytesPerRow === 4294967295 ? void 0 : bytesPerRow,
-				rowsPerImage: rowsPerImage === 4294967295 ? void 0 : rowsPerImage
+				bytesPerRow: bytesPerRow === 0xffffffff ? void 0 : bytesPerRow,
+				rowsPerImage: rowsPerImage === 0xffffffff ? void 0 : rowsPerImage
 			};
 		},
 		makeTexelCopyBufferInfo: (ptr) => {
@@ -1489,13 +1495,13 @@ async function createImg2NumModule(moduleArg = {}) {
 				function setLimitU32IfDefined(name, basePtr, limitOffset, ignoreIfZero = false) {
 					var ptr = basePtr + limitOffset;
 					var value = HEAPU32[ptr >>> 2 >>> 0];
-					if (value != 4294967295 && (!ignoreIfZero || value != 0)) requiredLimits[name] = value;
+					if (value != 0xffffffff && (!ignoreIfZero || value != 0)) requiredLimits[name] = value;
 				}
 				function setLimitU64IfDefined(name, basePtr, limitOffset) {
 					var ptr = basePtr + limitOffset;
 					var limitPart1 = HEAPU32[ptr >>> 2 >>> 0];
 					var limitPart2 = HEAPU32[ptr + 4 >>> 2 >>> 0];
-					if (limitPart1 != 4294967295 || limitPart2 != 4294967295) requiredLimits[name] = readI53FromI64(ptr);
+					if (limitPart1 != 0xffffffff || limitPart2 != 0xffffffff) requiredLimits[name] = readI53FromI64(ptr);
 				}
 				setLimitU32IfDefined("maxTextureDimension1D", limitsPtr, 4);
 				setLimitU32IfDefined("maxTextureDimension2D", limitsPtr, 8);
@@ -1595,7 +1601,7 @@ async function createImg2NumModule(moduleArg = {}) {
 		offset >>>= 0;
 		size >>>= 0;
 		var buffer = WebGPU.getJsObject(bufferPtr);
-		if (size == 4294967295) size = void 0;
+		if (size == 0xffffffff) size = void 0;
 		var mapped;
 		try {
 			mapped = buffer.getMappedRange(offset, size);
@@ -1615,7 +1621,7 @@ async function createImg2NumModule(moduleArg = {}) {
 		size >>>= 0;
 		var buffer = WebGPU.getJsObject(bufferPtr);
 		WebGPU.Internals.bufferOnUnmaps[bufferPtr] = [];
-		if (size == 4294967295) size = void 0;
+		if (size == 0xffffffff) size = void 0;
 		WebGPU.Internals.futureInsert(futureId, buffer.mapAsync(mode, offset, size).then(() => {
 			callUserCallback(() => {
 				_emwgpuOnMapAsyncCompleted(futureId, 1, 0);
@@ -1761,7 +1767,7 @@ async function createImg2NumModule(moduleArg = {}) {
 		for (var string of getEnvStrings()) {
 			var ptr = environ_buf + bufSize;
 			HEAPU32[__environ + envp >>> 2 >>> 0] = ptr;
-			bufSize += stringToUTF8(string, ptr, Infinity) + 1;
+			bufSize += stringToUTF8(string, ptr, 1e400) + 1;
 			envp += 4;
 		}
 		return 0;
@@ -1776,12 +1782,23 @@ async function createImg2NumModule(moduleArg = {}) {
 		HEAPU32[penviron_buf_size >>> 2 >>> 0] = bufSize;
 		return 0;
 	}
+	function _llvm_eh_typeid_for(type) {
+		type >>>= 0;
+		return type;
+	}
 	var initRandomFill = () => (view) => (crypto.getRandomValues(view), 0);
 	var randomFill = (view) => (randomFill = initRandomFill())(view);
 	function _random_get(buffer, size) {
 		buffer >>>= 0;
 		size >>>= 0;
 		return randomFill(HEAPU8.subarray(buffer >>> 0, buffer + size >>> 0));
+	}
+	function _wgpuAdapterGetInfo(adapterPtr, info) {
+		adapterPtr >>>= 0;
+		info >>>= 0;
+		var adapter = WebGPU.getJsObject(adapterPtr);
+		WebGPU.fillAdapterInfoStruct(adapter.info, info);
+		return 1;
 	}
 	function _wgpuAdapterGetLimits(adapterPtr, limitsOutPtr) {
 		adapterPtr >>>= 0;
@@ -2006,9 +2023,9 @@ async function createImg2NumModule(moduleArg = {}) {
 				format: WebGPU.TextureFormat[HEAP32[descriptor + 12 >>> 2 >>> 0]],
 				dimension: WebGPU.TextureViewDimension[HEAP32[descriptor + 16 >>> 2 >>> 0]],
 				baseMipLevel: HEAPU32[descriptor + 20 >>> 2 >>> 0],
-				mipLevelCount: mipLevelCount === 4294967295 ? void 0 : mipLevelCount,
+				mipLevelCount: mipLevelCount === 0xffffffff ? void 0 : mipLevelCount,
 				baseArrayLayer: HEAPU32[descriptor + 28 >>> 2 >>> 0],
-				arrayLayerCount: arrayLayerCount === 4294967295 ? void 0 : arrayLayerCount,
+				arrayLayerCount: arrayLayerCount === 0xffffffff ? void 0 : arrayLayerCount,
 				aspect: WebGPU.TextureAspect[HEAP32[descriptor + 36 >>> 2 >>> 0]],
 				usage: HEAPU32[descriptor + 40 >>> 2 >>> 0],
 				swizzle
@@ -2293,163 +2310,194 @@ async function createImg2NumModule(moduleArg = {}) {
 	Module["UTF8ToString"] = UTF8ToString;
 	Module["stringToUTF8"] = stringToUTF8;
 	Module["lengthBytesUTF8"] = lengthBytesUTF8;
-	var _malloc, _emwgpuCreateBindGroup, _emwgpuCreateBindGroupLayout, _emwgpuCreateCommandBuffer, _emwgpuCreateCommandEncoder, _emwgpuCreateComputePassEncoder, _emwgpuCreateComputePipeline, _emwgpuCreateExternalTexture, _emwgpuCreatePipelineLayout, _emwgpuCreateQuerySet, _emwgpuCreateRenderBundle, _emwgpuCreateRenderBundleEncoder, _emwgpuCreateRenderPassEncoder, _emwgpuCreateRenderPipeline, _emwgpuCreateSampler, _emwgpuCreateSurface, _emwgpuCreateTexture, _emwgpuCreateTextureView, _emwgpuCreateAdapter, _emwgpuImportBuffer, _emwgpuCreateDevice, _emwgpuCreateQueue, _emwgpuCreateShaderModule, _emwgpuOnDeviceLostCompleted, _emwgpuOnMapAsyncCompleted, _emwgpuOnRequestAdapterCompleted, _emwgpuOnRequestDeviceCompleted, _emwgpuOnUncapturedError, _free, _memalign, _setThrew, __emscripten_tempret_set, __emscripten_stack_restore, __emscripten_stack_alloc, _emscripten_stack_get_current, ___cxa_decrement_exception_refcount, ___cxa_increment_exception_refcount, ___cxa_can_catch, ___cxa_get_exception_ptr, dynCall_vi, dynCall_ii, dynCall_viii, dynCall_viiii, dynCall_vii, dynCall_iii, dynCall_iiii, dynCall_v, dynCall_iiiiiiii, dynCall_fiii, dynCall_diii, dynCall_viiiiiii, dynCall_i, dynCall_iiiii, dynCall_iiiiiii, dynCall_iiiiiiiiiiii, dynCall_viiiiiiiiii, dynCall_viiiiiiiiiiiiiii, dynCall_iiiiii, dynCall_iiiiid, _asyncify_start_unwind, _asyncify_stop_unwind, _asyncify_start_rewind, _asyncify_stop_rewind, wasmMemory;
+	var _malloc, _emwgpuCreateBindGroup, _emwgpuCreateBindGroupLayout, _emwgpuCreateCommandBuffer, _emwgpuCreateCommandEncoder, _emwgpuCreateComputePassEncoder, _emwgpuCreateComputePipeline, _emwgpuCreateExternalTexture, _emwgpuCreatePipelineLayout, _emwgpuCreateQuerySet, _emwgpuCreateRenderBundle, _emwgpuCreateRenderBundleEncoder, _emwgpuCreateRenderPassEncoder, _emwgpuCreateRenderPipeline, _emwgpuCreateSampler, _emwgpuCreateSurface, _emwgpuCreateTexture, _emwgpuCreateTextureView, _emwgpuCreateAdapter, _emwgpuImportBuffer, _emwgpuCreateDevice, _emwgpuCreateQueue, _emwgpuCreateShaderModule, _emwgpuOnDeviceLostCompleted, _emwgpuOnMapAsyncCompleted, _emwgpuOnRequestAdapterCompleted, _emwgpuOnRequestDeviceCompleted, _emwgpuOnUncapturedError, _free, _memalign, _setThrew, __emscripten_tempret_set, __emscripten_stack_restore, __emscripten_stack_alloc, _emscripten_stack_get_current, ___cxa_decrement_exception_refcount, ___cxa_increment_exception_refcount, ___cxa_can_catch, ___cxa_get_exception_ptr, dynCall_viiid, dynCall_iii, dynCall_vii, dynCall_v, dynCall_viii, dynCall_viiii, dynCall_viiiiiiii, dynCall_viiiddi, dynCall_viiiiiii, dynCall_viiiii, dynCall_ii, dynCall_vi, dynCall_jiii, dynCall_iiiiij, dynCall_iiij, dynCall_viijii, dynCall_viiiiii, dynCall_iiii, dynCall_vfffiii, dynCall_viijijj, dynCall_viiiif, dynCall_iiiiiiiiiii, dynCall_iif, dynCall_iiiiiii, dynCall_iiiii, dynCall_vifi, dynCall_viif, dynCall_iiiiiiii, dynCall_fiii, dynCall_diii, dynCall_i, dynCall_iiiiiiiiiiii, dynCall_viiiiiiiiii, dynCall_viiiiiiiiiiiiiii, dynCall_iiiiii, dynCall_iiiiid, _asyncify_start_unwind, _asyncify_stop_unwind, _asyncify_start_rewind, _asyncify_stop_rewind, wasmMemory;
 	function assignWasmExports(wasmExports) {
-		Module["_gaussian_blur_fft"] = wasmExports["na"];
-		Module["_invert_image"] = wasmExports["oa"];
-		Module["_threshold_image"] = wasmExports["pa"];
-		Module["_black_threshold_image"] = wasmExports["qa"];
-		Module["_kmeans"] = wasmExports["ra"];
-		Module["_bilateral_filter"] = wasmExports["sa"];
-		Module["_labels_to_svg"] = wasmExports["ta"];
-		Module["_image_to_svg"] = wasmExports["ua"];
-		_malloc = Module["_malloc"] = wasmExports["wa"];
-		_emwgpuCreateBindGroup = wasmExports["xa"];
-		_emwgpuCreateBindGroupLayout = wasmExports["ya"];
-		_emwgpuCreateCommandBuffer = wasmExports["za"];
-		_emwgpuCreateCommandEncoder = wasmExports["Aa"];
-		_emwgpuCreateComputePassEncoder = wasmExports["Ba"];
-		_emwgpuCreateComputePipeline = wasmExports["Ca"];
-		_emwgpuCreateExternalTexture = wasmExports["Da"];
-		_emwgpuCreatePipelineLayout = wasmExports["Ea"];
-		_emwgpuCreateQuerySet = wasmExports["Fa"];
-		_emwgpuCreateRenderBundle = wasmExports["Ga"];
-		_emwgpuCreateRenderBundleEncoder = wasmExports["Ha"];
-		_emwgpuCreateRenderPassEncoder = wasmExports["Ia"];
-		_emwgpuCreateRenderPipeline = wasmExports["Ja"];
-		_emwgpuCreateSampler = wasmExports["Ka"];
-		_emwgpuCreateSurface = wasmExports["La"];
-		_emwgpuCreateTexture = wasmExports["Ma"];
-		_emwgpuCreateTextureView = wasmExports["Na"];
-		_emwgpuCreateAdapter = wasmExports["Oa"];
-		_emwgpuImportBuffer = wasmExports["Pa"];
-		_emwgpuCreateDevice = wasmExports["Qa"];
-		_emwgpuCreateQueue = wasmExports["Ra"];
-		_emwgpuCreateShaderModule = wasmExports["Sa"];
-		_emwgpuOnDeviceLostCompleted = wasmExports["Ta"];
-		_emwgpuOnMapAsyncCompleted = wasmExports["Ua"];
-		_emwgpuOnRequestAdapterCompleted = wasmExports["Va"];
-		_emwgpuOnRequestDeviceCompleted = wasmExports["Wa"];
-		_emwgpuOnUncapturedError = wasmExports["Xa"];
-		_free = Module["_free"] = wasmExports["Ya"];
-		_memalign = wasmExports["Za"];
-		_setThrew = wasmExports["_a"];
-		__emscripten_tempret_set = wasmExports["$a"];
-		__emscripten_stack_restore = wasmExports["ab"];
-		__emscripten_stack_alloc = wasmExports["bb"];
-		_emscripten_stack_get_current = wasmExports["cb"];
-		___cxa_decrement_exception_refcount = wasmExports["db"];
-		___cxa_increment_exception_refcount = wasmExports["eb"];
-		___cxa_can_catch = wasmExports["fb"];
-		___cxa_get_exception_ptr = wasmExports["gb"];
-		dynCall_vi = dynCalls["vi"] = wasmExports["hb"];
-		dynCall_ii = dynCalls["ii"] = wasmExports["ib"];
-		dynCalls["viiiii"] = wasmExports["jb"];
-		dynCall_viii = dynCalls["viii"] = wasmExports["kb"];
-		dynCall_viiii = dynCalls["viiii"] = wasmExports["lb"];
-		dynCall_vii = dynCalls["vii"] = wasmExports["mb"];
-		dynCall_iii = dynCalls["iii"] = wasmExports["nb"];
-		dynCalls["viji"] = wasmExports["ob"];
-		dynCall_iiii = dynCalls["iiii"] = wasmExports["pb"];
-		dynCall_v = dynCalls["v"] = wasmExports["qb"];
-		dynCalls["viijii"] = wasmExports["rb"];
-		dynCalls["iidiiiii"] = wasmExports["sb"];
-		dynCall_iiiiiiii = dynCalls["iiiiiiii"] = wasmExports["tb"];
-		dynCalls["iiiiiiiiiiiii"] = wasmExports["ub"];
-		dynCall_fiii = dynCalls["fiii"] = wasmExports["vb"];
-		dynCall_diii = dynCalls["diii"] = wasmExports["wb"];
-		dynCall_viiiiiii = dynCalls["viiiiiii"] = wasmExports["xb"];
-		dynCall_i = dynCalls["i"] = wasmExports["yb"];
-		dynCall_iiiii = dynCalls["iiiii"] = wasmExports["zb"];
-		dynCall_iiiiiii = dynCalls["iiiiiii"] = wasmExports["Ab"];
-		dynCall_iiiiiiiiiiii = dynCalls["iiiiiiiiiiii"] = wasmExports["Bb"];
-		dynCall_viiiiiiiiii = dynCalls["viiiiiiiiii"] = wasmExports["Cb"];
-		dynCall_viiiiiiiiiiiiiii = dynCalls["viiiiiiiiiiiiiii"] = wasmExports["Db"];
-		dynCall_iiiiii = dynCalls["iiiiii"] = wasmExports["Eb"];
-		dynCalls["iiiiiiiii"] = wasmExports["Fb"];
-		dynCalls["iiiiij"] = wasmExports["Gb"];
-		dynCall_iiiiid = dynCalls["iiiiid"] = wasmExports["Hb"];
-		dynCalls["iiiiijj"] = wasmExports["Ib"];
-		dynCalls["iiiiiijj"] = wasmExports["Jb"];
-		dynCalls["viiiiii"] = wasmExports["Kb"];
-		_asyncify_start_unwind = wasmExports["Lb"];
-		_asyncify_stop_unwind = wasmExports["Mb"];
-		_asyncify_start_rewind = wasmExports["Nb"];
-		_asyncify_stop_rewind = wasmExports["Ob"];
-		wasmMemory = wasmExports["la"];
-		wasmExports["va"];
+		Module["_gaussian_blur_fft"] = wasmExports["Ga"];
+		Module["_invert_image"] = wasmExports["Ha"];
+		Module["_threshold_image"] = wasmExports["Ia"];
+		Module["_black_threshold_image"] = wasmExports["Ja"];
+		Module["_kmeans"] = wasmExports["Ka"];
+		Module["_bilateral_filter"] = wasmExports["La"];
+		Module["_labels_to_svg"] = wasmExports["Ma"];
+		Module["_image_to_svg"] = wasmExports["Na"];
+		_malloc = Module["_malloc"] = wasmExports["Pa"];
+		_emwgpuCreateBindGroup = wasmExports["Qa"];
+		_emwgpuCreateBindGroupLayout = wasmExports["Ra"];
+		_emwgpuCreateCommandBuffer = wasmExports["Sa"];
+		_emwgpuCreateCommandEncoder = wasmExports["Ta"];
+		_emwgpuCreateComputePassEncoder = wasmExports["Ua"];
+		_emwgpuCreateComputePipeline = wasmExports["Va"];
+		_emwgpuCreateExternalTexture = wasmExports["Wa"];
+		_emwgpuCreatePipelineLayout = wasmExports["Xa"];
+		_emwgpuCreateQuerySet = wasmExports["Ya"];
+		_emwgpuCreateRenderBundle = wasmExports["Za"];
+		_emwgpuCreateRenderBundleEncoder = wasmExports["_a"];
+		_emwgpuCreateRenderPassEncoder = wasmExports["$a"];
+		_emwgpuCreateRenderPipeline = wasmExports["ab"];
+		_emwgpuCreateSampler = wasmExports["bb"];
+		_emwgpuCreateSurface = wasmExports["cb"];
+		_emwgpuCreateTexture = wasmExports["db"];
+		_emwgpuCreateTextureView = wasmExports["eb"];
+		_emwgpuCreateAdapter = wasmExports["fb"];
+		_emwgpuImportBuffer = wasmExports["gb"];
+		_emwgpuCreateDevice = wasmExports["hb"];
+		_emwgpuCreateQueue = wasmExports["ib"];
+		_emwgpuCreateShaderModule = wasmExports["jb"];
+		_emwgpuOnDeviceLostCompleted = wasmExports["kb"];
+		_emwgpuOnMapAsyncCompleted = wasmExports["lb"];
+		_emwgpuOnRequestAdapterCompleted = wasmExports["mb"];
+		_emwgpuOnRequestDeviceCompleted = wasmExports["nb"];
+		_emwgpuOnUncapturedError = wasmExports["ob"];
+		_free = Module["_free"] = wasmExports["pb"];
+		_memalign = wasmExports["qb"];
+		_setThrew = wasmExports["rb"];
+		__emscripten_tempret_set = wasmExports["sb"];
+		__emscripten_stack_restore = wasmExports["tb"];
+		__emscripten_stack_alloc = wasmExports["ub"];
+		_emscripten_stack_get_current = wasmExports["vb"];
+		___cxa_decrement_exception_refcount = wasmExports["wb"];
+		___cxa_increment_exception_refcount = wasmExports["xb"];
+		___cxa_can_catch = wasmExports["yb"];
+		___cxa_get_exception_ptr = wasmExports["zb"];
+		dynCall_viiid = dynCalls["viiid"] = wasmExports["Ab"];
+		dynCall_iii = dynCalls["iii"] = wasmExports["Bb"];
+		dynCall_vii = dynCalls["vii"] = wasmExports["Cb"];
+		dynCall_v = dynCalls["v"] = wasmExports["Db"];
+		dynCall_viii = dynCalls["viii"] = wasmExports["Eb"];
+		dynCall_viiii = dynCalls["viiii"] = wasmExports["Fb"];
+		dynCall_viiiiiiii = dynCalls["viiiiiiii"] = wasmExports["Gb"];
+		dynCall_viiiddi = dynCalls["viiiddi"] = wasmExports["Hb"];
+		dynCall_viiiiiii = dynCalls["viiiiiii"] = wasmExports["Ib"];
+		dynCall_viiiii = dynCalls["viiiii"] = wasmExports["Jb"];
+		dynCall_ii = dynCalls["ii"] = wasmExports["Kb"];
+		dynCall_vi = dynCalls["vi"] = wasmExports["Lb"];
+		dynCall_jiii = dynCalls["jiii"] = wasmExports["Mb"];
+		dynCall_iiiiij = dynCalls["iiiiij"] = wasmExports["Nb"];
+		dynCall_iiij = dynCalls["iiij"] = wasmExports["Ob"];
+		dynCall_viijii = dynCalls["viijii"] = wasmExports["Pb"];
+		dynCall_viiiiii = dynCalls["viiiiii"] = wasmExports["Qb"];
+		dynCall_iiii = dynCalls["iiii"] = wasmExports["Rb"];
+		dynCall_vfffiii = dynCalls["vfffiii"] = wasmExports["Sb"];
+		dynCall_viijijj = dynCalls["viijijj"] = wasmExports["Tb"];
+		dynCall_viiiif = dynCalls["viiiif"] = wasmExports["Ub"];
+		dynCall_iiiiiiiiiii = dynCalls["iiiiiiiiiii"] = wasmExports["Vb"];
+		dynCall_iif = dynCalls["iif"] = wasmExports["Wb"];
+		dynCall_iiiiiii = dynCalls["iiiiiii"] = wasmExports["Xb"];
+		dynCall_iiiii = dynCalls["iiiii"] = wasmExports["Yb"];
+		dynCall_vifi = dynCalls["vifi"] = wasmExports["Zb"];
+		dynCall_viif = dynCalls["viif"] = wasmExports["_b"];
+		dynCalls["viji"] = wasmExports["$b"];
+		dynCalls["iidiiiii"] = wasmExports["ac"];
+		dynCall_iiiiiiii = dynCalls["iiiiiiii"] = wasmExports["bc"];
+		dynCalls["iiiiiiiiiiiii"] = wasmExports["cc"];
+		dynCall_fiii = dynCalls["fiii"] = wasmExports["dc"];
+		dynCall_diii = dynCalls["diii"] = wasmExports["ec"];
+		dynCall_i = dynCalls["i"] = wasmExports["fc"];
+		dynCall_iiiiiiiiiiii = dynCalls["iiiiiiiiiiii"] = wasmExports["gc"];
+		dynCall_viiiiiiiiii = dynCalls["viiiiiiiiii"] = wasmExports["hc"];
+		dynCall_viiiiiiiiiiiiiii = dynCalls["viiiiiiiiiiiiiii"] = wasmExports["ic"];
+		dynCall_iiiiii = dynCalls["iiiiii"] = wasmExports["jc"];
+		dynCalls["iiiiiiiii"] = wasmExports["kc"];
+		dynCall_iiiiid = dynCalls["iiiiid"] = wasmExports["lc"];
+		dynCalls["iiiiijj"] = wasmExports["mc"];
+		dynCalls["iiiiiijj"] = wasmExports["nc"];
+		_asyncify_start_unwind = wasmExports["oc"];
+		_asyncify_stop_unwind = wasmExports["pc"];
+		_asyncify_start_rewind = wasmExports["qc"];
+		_asyncify_stop_rewind = wasmExports["rc"];
+		wasmMemory = wasmExports["Ea"];
+		wasmExports["Oa"];
 	}
 	var wasmImports = {
-		x: ___cxa_begin_catch,
-		F: ___cxa_end_catch,
-		b: ___cxa_find_matching_catch_2,
-		f: ___cxa_find_matching_catch_3,
-		Y: ___cxa_rethrow,
-		o: ___cxa_throw,
-		X: ___cxa_uncaught_exceptions,
-		d: ___resumeException,
-		_: __abort_js,
-		V: __tzset_js,
-		da: _emscripten_has_asyncify,
-		Z: _emscripten_resize_heap,
-		m: _emscripten_sleep,
-		ca: _emwgpuAdapterRequestDevice,
-		ia: _emwgpuBufferDestroy,
-		ha: _emwgpuBufferGetConstMappedRange,
-		ga: _emwgpuBufferMapAsync,
-		fa: _emwgpuBufferUnmap,
-		g: _emwgpuDelete,
-		ba: _emwgpuDeviceCreateBuffer,
-		aa: _emwgpuDeviceCreateShaderModule,
-		ea: _emwgpuDeviceDestroy,
-		$: _emwgpuInstanceRequestAdapter,
-		T: _environ_get,
-		U: _environ_sizes_get,
-		M: invoke_diii,
-		N: invoke_fiii,
-		k: invoke_i,
-		a: invoke_ii,
-		c: invoke_iii,
-		j: invoke_iiii,
-		h: invoke_iiiii,
-		W: invoke_iiiiid,
-		P: invoke_iiiiii,
-		s: invoke_iiiiiii,
-		O: invoke_iiiiiiii,
-		I: invoke_iiiiiiiiiiii,
-		i: invoke_v,
-		t: invoke_vi,
-		e: invoke_vii,
-		p: invoke_viii,
-		Q: invoke_viiii,
-		n: invoke_viiiiiii,
-		D: invoke_viiiiiiiiii,
-		H: invoke_viiiiiiiiiiiiiii,
-		S: _random_get,
-		ka: _wgpuAdapterGetLimits,
-		C: _wgpuCommandEncoderBeginComputePass,
-		R: _wgpuCommandEncoderCopyBufferToBuffer,
-		L: _wgpuCommandEncoderCopyTextureToBuffer,
-		K: _wgpuCommandEncoderFinish,
-		z: _wgpuComputePassEncoderDispatchWorkgroups,
-		y: _wgpuComputePassEncoderEnd,
-		A: _wgpuComputePassEncoderSetBindGroup,
-		B: _wgpuComputePassEncoderSetPipeline,
-		v: _wgpuComputePipelineGetBindGroupLayout,
-		u: _wgpuDeviceCreateBindGroup,
-		E: _wgpuDeviceCreateCommandEncoder,
-		ja: _wgpuDeviceCreateComputePipeline,
-		q: _wgpuDeviceCreateTexture,
-		J: _wgpuQueueSubmit,
-		w: _wgpuQueueWriteBuffer,
-		G: _wgpuQueueWriteTexture,
-		l: _wgpuTextureCreateView,
-		r: _wgpuTextureDestroy
+		k: ___cxa_begin_catch,
+		r: ___cxa_end_catch,
+		a: ___cxa_find_matching_catch_2,
+		h: ___cxa_find_matching_catch_3,
+		A: ___cxa_find_matching_catch_7,
+		W: ___cxa_rethrow,
+		s: ___cxa_throw,
+		V: ___cxa_uncaught_exceptions,
+		f: ___resumeException,
+		Y: __abort_js,
+		T: __tzset_js,
+		ba: _emscripten_has_asyncify,
+		X: _emscripten_resize_heap,
+		M: _emscripten_sleep,
+		aa: _emwgpuAdapterRequestDevice,
+		ga: _emwgpuBufferDestroy,
+		fa: _emwgpuBufferGetConstMappedRange,
+		ea: _emwgpuBufferMapAsync,
+		da: _emwgpuBufferUnmap,
+		m: _emwgpuDelete,
+		$: _emwgpuDeviceCreateBuffer,
+		_: _emwgpuDeviceCreateShaderModule,
+		ca: _emwgpuDeviceDestroy,
+		Z: _emwgpuInstanceRequestAdapter,
+		R: _environ_get,
+		S: _environ_sizes_get,
+		G: invoke_diii,
+		H: invoke_fiii,
+		p: invoke_i,
+		b: invoke_ii,
+		u: invoke_iif,
+		d: invoke_iii,
+		i: invoke_iiii,
+		o: invoke_iiiii,
+		U: invoke_iiiiid,
+		J: invoke_iiiiii,
+		v: invoke_iiiiiii,
+		I: invoke_iiiiiiii,
+		ia: invoke_iiiiiiiiiii,
+		D: invoke_iiiiiiiiiiii,
+		x: invoke_iiiiij,
+		z: invoke_iiij,
+		N: invoke_jiii,
+		e: invoke_v,
+		E: invoke_vfffiii,
+		c: invoke_vi,
+		F: invoke_vifi,
+		g: invoke_vii,
+		ha: invoke_viif,
+		j: invoke_viii,
+		Da: invoke_viiid,
+		O: invoke_viiiddi,
+		l: invoke_viiii,
+		K: invoke_viiiif,
+		w: invoke_viiiii,
+		t: invoke_viiiiii,
+		q: invoke_viiiiiii,
+		P: invoke_viiiiiiii,
+		B: invoke_viiiiiiiiii,
+		C: invoke_viiiiiiiiiiiiiii,
+		y: invoke_viijii,
+		ja: invoke_viijijj,
+		n: _llvm_eh_typeid_for,
+		Q: _random_get,
+		Ca: _wgpuAdapterGetInfo,
+		Ba: _wgpuAdapterGetLimits,
+		ya: _wgpuCommandEncoderBeginComputePass,
+		ka: _wgpuCommandEncoderCopyBufferToBuffer,
+		ma: _wgpuCommandEncoderCopyTextureToBuffer,
+		ta: _wgpuCommandEncoderFinish,
+		va: _wgpuComputePassEncoderDispatchWorkgroups,
+		ua: _wgpuComputePassEncoderEnd,
+		wa: _wgpuComputePassEncoderSetBindGroup,
+		xa: _wgpuComputePassEncoderSetPipeline,
+		oa: _wgpuComputePipelineGetBindGroupLayout,
+		na: _wgpuDeviceCreateBindGroup,
+		L: _wgpuDeviceCreateCommandEncoder,
+		la: _wgpuDeviceCreateComputePipeline,
+		qa: _wgpuDeviceCreateTexture,
+		sa: _wgpuQueueSubmit,
+		Aa: _wgpuQueueWriteBuffer,
+		pa: _wgpuQueueWriteTexture,
+		za: _wgpuTextureCreateView,
+		ra: _wgpuTextureDestroy
 	};
-	function invoke_iiii(index, a1, a2, a3) {
+	function invoke_viiid(index, a1, a2, a3, a4) {
 		var sp = stackSave();
 		try {
-			return dynCall_iiii(index, a1, a2, a3);
+			dynCall_viiid(index, a1, a2, a3, a4);
 		} catch (e) {
 			stackRestore(sp);
 			if (!(e instanceof EmscriptenEH)) throw e;
@@ -2476,6 +2524,76 @@ async function createImg2NumModule(moduleArg = {}) {
 			_setThrew(1, 0);
 		}
 	}
+	function invoke_v(index) {
+		var sp = stackSave();
+		try {
+			dynCall_v(index);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_viii(index, a1, a2, a3) {
+		var sp = stackSave();
+		try {
+			dynCall_viii(index, a1, a2, a3);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_viiii(index, a1, a2, a3, a4) {
+		var sp = stackSave();
+		try {
+			dynCall_viiii(index, a1, a2, a3, a4);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_viiiiiiii(index, a1, a2, a3, a4, a5, a6, a7, a8) {
+		var sp = stackSave();
+		try {
+			dynCall_viiiiiiii(index, a1, a2, a3, a4, a5, a6, a7, a8);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_viiiddi(index, a1, a2, a3, a4, a5, a6) {
+		var sp = stackSave();
+		try {
+			dynCall_viiiddi(index, a1, a2, a3, a4, a5, a6);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_viiiiiii(index, a1, a2, a3, a4, a5, a6, a7) {
+		var sp = stackSave();
+		try {
+			dynCall_viiiiiii(index, a1, a2, a3, a4, a5, a6, a7);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_viiiii(index, a1, a2, a3, a4, a5) {
+		var sp = stackSave();
+		try {
+			dynCall_viiiii(index, a1, a2, a3, a4, a5);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
 	function invoke_ii(index, a1) {
 		var sp = stackSave();
 		try {
@@ -2496,10 +2614,121 @@ async function createImg2NumModule(moduleArg = {}) {
 			_setThrew(1, 0);
 		}
 	}
-	function invoke_v(index) {
+	function invoke_jiii(index, a1, a2, a3) {
 		var sp = stackSave();
 		try {
-			dynCall_v(index);
+			return dynCall_jiii(index, a1, a2, a3);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+			return 0n;
+		}
+	}
+	function invoke_iiiiij(index, a1, a2, a3, a4, a5) {
+		var sp = stackSave();
+		try {
+			return dynCall_iiiiij(index, a1, a2, a3, a4, a5);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_iiij(index, a1, a2, a3) {
+		var sp = stackSave();
+		try {
+			return dynCall_iiij(index, a1, a2, a3);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_viijii(index, a1, a2, a3, a4, a5) {
+		var sp = stackSave();
+		try {
+			dynCall_viijii(index, a1, a2, a3, a4, a5);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_viiiiii(index, a1, a2, a3, a4, a5, a6) {
+		var sp = stackSave();
+		try {
+			dynCall_viiiiii(index, a1, a2, a3, a4, a5, a6);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_iiii(index, a1, a2, a3) {
+		var sp = stackSave();
+		try {
+			return dynCall_iiii(index, a1, a2, a3);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_vfffiii(index, a1, a2, a3, a4, a5, a6) {
+		var sp = stackSave();
+		try {
+			dynCall_vfffiii(index, a1, a2, a3, a4, a5, a6);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_viijijj(index, a1, a2, a3, a4, a5, a6) {
+		var sp = stackSave();
+		try {
+			dynCall_viijijj(index, a1, a2, a3, a4, a5, a6);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_iiiiiiiiiii(index, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10) {
+		var sp = stackSave();
+		try {
+			return dynCall_iiiiiiiiiii(index, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_iif(index, a1, a2) {
+		var sp = stackSave();
+		try {
+			return dynCall_iif(index, a1, a2);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_viiiif(index, a1, a2, a3, a4, a5) {
+		var sp = stackSave();
+		try {
+			dynCall_viiiif(index, a1, a2, a3, a4, a5);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_iiiii(index, a1, a2, a3, a4) {
+		var sp = stackSave();
+		try {
+			return dynCall_iiiii(index, a1, a2, a3, a4);
 		} catch (e) {
 			stackRestore(sp);
 			if (!(e instanceof EmscriptenEH)) throw e;
@@ -2516,10 +2745,20 @@ async function createImg2NumModule(moduleArg = {}) {
 			_setThrew(1, 0);
 		}
 	}
-	function invoke_viiii(index, a1, a2, a3, a4) {
+	function invoke_viif(index, a1, a2, a3) {
 		var sp = stackSave();
 		try {
-			dynCall_viiii(index, a1, a2, a3, a4);
+			dynCall_viif(index, a1, a2, a3);
+		} catch (e) {
+			stackRestore(sp);
+			if (!(e instanceof EmscriptenEH)) throw e;
+			_setThrew(1, 0);
+		}
+	}
+	function invoke_vifi(index, a1, a2, a3) {
+		var sp = stackSave();
+		try {
+			dynCall_vifi(index, a1, a2, a3);
 		} catch (e) {
 			stackRestore(sp);
 			if (!(e instanceof EmscriptenEH)) throw e;
@@ -2540,16 +2779,6 @@ async function createImg2NumModule(moduleArg = {}) {
 		var sp = stackSave();
 		try {
 			return dynCall_iiiiid(index, a1, a2, a3, a4, a5);
-		} catch (e) {
-			stackRestore(sp);
-			if (!(e instanceof EmscriptenEH)) throw e;
-			_setThrew(1, 0);
-		}
-	}
-	function invoke_viii(index, a1, a2, a3) {
-		var sp = stackSave();
-		try {
-			dynCall_viii(index, a1, a2, a3);
 		} catch (e) {
 			stackRestore(sp);
 			if (!(e instanceof EmscriptenEH)) throw e;
@@ -2580,26 +2809,6 @@ async function createImg2NumModule(moduleArg = {}) {
 		var sp = stackSave();
 		try {
 			return dynCall_diii(index, a1, a2, a3);
-		} catch (e) {
-			stackRestore(sp);
-			if (!(e instanceof EmscriptenEH)) throw e;
-			_setThrew(1, 0);
-		}
-	}
-	function invoke_iiiii(index, a1, a2, a3, a4) {
-		var sp = stackSave();
-		try {
-			return dynCall_iiiii(index, a1, a2, a3, a4);
-		} catch (e) {
-			stackRestore(sp);
-			if (!(e instanceof EmscriptenEH)) throw e;
-			_setThrew(1, 0);
-		}
-	}
-	function invoke_viiiiiii(index, a1, a2, a3, a4, a5, a6, a7) {
-		var sp = stackSave();
-		try {
-			dynCall_viiiiiii(index, a1, a2, a3, a4, a5, a6, a7);
 		} catch (e) {
 			stackRestore(sp);
 			if (!(e instanceof EmscriptenEH)) throw e;
@@ -2651,11 +2860,11 @@ async function createImg2NumModule(moduleArg = {}) {
 		var makeWrapper_pp = (f) => (a0) => f(a0) >>> 0;
 		var makeWrapper_ppp = (f) => (a0, a1) => f(a0, a1) >>> 0;
 		var makeWrapper_p = (f) => () => f() >>> 0;
-		wasmExports["wa"] = makeWrapper_pp(wasmExports["wa"]);
-		wasmExports["Za"] = makeWrapper_ppp(wasmExports["Za"]);
-		wasmExports["bb"] = makeWrapper_pp(wasmExports["bb"]);
-		wasmExports["cb"] = makeWrapper_p(wasmExports["cb"]);
-		wasmExports["gb"] = makeWrapper_pp(wasmExports["gb"]);
+		wasmExports["Pa"] = makeWrapper_pp(wasmExports["Pa"]);
+		wasmExports["qb"] = makeWrapper_ppp(wasmExports["qb"]);
+		wasmExports["ub"] = makeWrapper_pp(wasmExports["ub"]);
+		wasmExports["vb"] = makeWrapper_p(wasmExports["vb"]);
+		wasmExports["zb"] = makeWrapper_pp(wasmExports["zb"]);
 		return wasmExports;
 	}
 	async function run() {
@@ -2675,8 +2884,7 @@ async function createImg2NumModule(moduleArg = {}) {
 	await run();
 	return Module;
 }
-//#endregion
-//#region src/wasmModule.js
+// src/wasmModule.js
 /**
 * @internal
 */
@@ -2731,8 +2939,7 @@ async function terminateWasmModule() {
 	initialized = false;
 	readyPromise = void 0;
 }
-//#endregion
-//#region src/wasmTypes.js
+// src/wasmTypes.js
 /**
 * @internal
 */
@@ -2806,8 +3013,7 @@ var WASM_TYPES = {
 		}
 	}
 };
-//#endregion
-//#region src/ccall.js
+// src/ccall.js
 /**
 * @internal
 */
@@ -2834,8 +3040,39 @@ async function ccallAsync(funcName, argsMap, returnType) {
 	const retType = returnType === "void" ? null : "number";
 	return wasmModule.ccall(funcName, retType, argTypes, [...argsMap.values()], { async: true });
 }
-//#endregion
-//#region src/wasmClient.js
+// src/validateBuffers.js
+/**
+* Size and type checks for the image buffers handed to WASM.
+*
+* @internal
+*/
+var ELEMENTS_PER_PIXEL = {
+	Uint8Array: 4,
+	Uint8ClampedArray: 4,
+	Int32Array: 1
+};
+/**
+* @internal
+* @summary Check that a buffer is safe to copy into WASM memory for a `width` x `height` image.
+*
+* @param {Object} options
+* @param {string} options.key - Argument name, used in the error message.
+* @param {string} options.type - The buffer type from `bufferKeys`.
+* @param {ArrayBufferView} options.value - The caller's buffer.
+* @param {number} options.width - Image width.
+* @param {number} options.height - Image height.
+* @throws {Error} If the dimensions, element type or length are invalid.
+*/
+function validateBuffer({ key, type, value, width, height }) {
+	const perPixel = ELEMENTS_PER_PIXEL[type];
+	if (!perPixel) return;
+	if (!Number.isInteger(width) || width <= 0 || !Number.isInteger(height) || height <= 0) throw new Error(`Invalid image dimensions: width and height must be positive integers (got width=${width}, height=${height})`);
+	const isInt32 = type === "Int32Array";
+	if (!(isInt32 ? value instanceof Int32Array : ArrayBuffer.isView(value) && value.BYTES_PER_ELEMENT === 1)) throw new Error(`Invalid ${key}: expected ${isInt32 ? "an Int32Array" : "a byte array such as Uint8ClampedArray"}`);
+	const required = width * height * perPixel;
+	if (value.length < required) throw new Error(`Invalid ${key} length: expected at least ${required} elements for a ${width}x${height} image (got ${value.length})`);
+}
+// src/wasmClient.js
 /**
 * @packageDocumentation
 * Low-level interface for calling into the WASM (Img2Num) module directly.
@@ -2868,6 +3105,13 @@ async function callWasm({ funcName, args = {}, bufferKeys = [], returnType = "vo
 	const wasmModule = getWasmModule();
 	const pointers = /* @__PURE__ */ new Map();
 	const argsMap = new Map(Object.entries(args));
+	for (const { key, type } of bufferKeys) validateBuffer({
+		key,
+		type,
+		value: argsMap.get(key),
+		width: args.width,
+		height: args.height
+	});
 	try {
 		for (const { key, type } of bufferKeys) {
 			const handler = WASM_TYPES[type];
@@ -2900,8 +3144,7 @@ async function callWasm({ funcName, args = {}, bufferKeys = [], returnType = "vo
 		for (const { ptr } of pointers.values()) wasmModule._free(ptr);
 	}
 }
-//#endregion
-//#region src/safeWasmWrappers.js
+// src/safeWasmWrappers.js
 /**
 * @packageDocumentation
 * High-level image operations exposed via WASM.
@@ -2919,26 +3162,80 @@ async function callWasm({ funcName, args = {}, bufferKeys = [], returnType = "vo
 * @description This module provides high-level image processing functions using WASM.
 *              Each function handles memory management and exposes a JavaScript-friendly API.
 */
+/** @typedef {0 | 1} ColorSpace 0 = CIE LAB, 1 = sRGB */
+/**
+* @typedef {Object} GaussianBlurOptions
+* @property {Uint8ClampedArray} pixels - The image pixel data (flat RGBA array).
+* @property {number} width - The width of the image.
+* @property {number} height - The height of the image.
+* @property {number} [sigma_pixels] - Standard deviation of the Gaussian blur. Defaults to `width * 0.005`.
+*/
+/**
+* @typedef {Object} BilateralFilterOptions
+* @property {Uint8ClampedArray} pixels - The image pixel data (flat RGBA array).
+* @property {number} width - The width of the image.
+* @property {number} height - The height of the image.
+* @property {number} [sigma_spatial=3] - Spatial standard deviation.
+* @property {number} [sigma_range=50] - Range (color) standard deviation.
+* @property {ColorSpace} [color_space=0] - Color space mode (0: CIE LAB; 1: sRGB).
+*/
+/**
+* @typedef {Object} BlackThresholdOptions
+* @property {Uint8ClampedArray} pixels - The image pixel data (flat RGBA array).
+* @property {number} width - The width of the image.
+* @property {number} height - The height of the image.
+* @property {number} num_colors - Per-channel brightness cutoff (0-255): pixels whose red, green and blue values are all below this become black. Retained as `num_colors` for backwards compatibility.
+*/
+/**
+* @typedef {Object} KMeansOptions
+* @property {Uint8ClampedArray} pixels - Original image pixels.
+* @property {number} width - Image width.
+* @property {number} height - Image height.
+* @property {number} num_colors - Number of color clusters.
+* @property {Uint8ClampedArray} [out_pixels] - Output pixels array. Defaults to a new array the size of `pixels`.
+* @property {Int32Array} [out_labels] - Output labels array. Defaults to a new array of `pixels.length / 4`.
+* @property {number} [max_iter=100] - Maximum number of iterations.
+* @property {ColorSpace} [color_space=0] - Color space mode (0: CIE LAB; 1: sRGB).
+*/
+/** @typedef {{ pixels: Uint8ClampedArray, labels: Int32Array }} KMeansResult */
+/**
+* @typedef {Object} FindContoursOptions
+* @property {Uint8ClampedArray} pixels - Original image pixels.
+* @property {Int32Array} labels - Label array from clustering (e.g., K-Means) or segmentation.
+* @property {number} width - Image width.
+* @property {number} height - Image height.
+* @property {number} [min_area=100] - Minimum area of a region to be considered a contour.
+* @property {number} [min_thickness=10] - Minimum thickness of a region to be considered a contour.
+*/
+/**
+* @typedef {Object} ImageToSvgOptions
+* @property {Uint8ClampedArray} pixels - Original image pixels.
+* @property {number} width - Image width.
+* @property {number} height - Image height.
+* @property {number} [sigma_spatial=3] - Spatial standard deviation.
+* @property {number} [sigma_range=50] - Range (color) standard deviation.
+* @property {number} [num_colors=16] - Number of color clusters.
+* @property {number} [max_iter=100] - Maximum number of iterations.
+* @property {number} [min_area=100] - Minimum area of a region to be considered a contour.
+* @property {number} [min_thickness=10] - Minimum thickness of a region to be considered a contour.
+* @property {ColorSpace} [color_space=0] - Color space mode (0: CIE LAB; 1: sRGB).
+*/
+/** @typedef {{ svg: string }} SvgResult */
 /**
 * @summary Apply a Gaussian blur to an image using FFT in WASM.
 *
 * @description
 * Takes a Uint8ClampedArray and its dimensions and applies a Gaussian blur on the Uint8ClampedArray image.
-* The `sigma_pixels` parameter determines the blur radius and has a dynamic default value equal to 5% of the image's width.
+* The `sigma_pixels` parameter determines the blur radius and has a dynamic default value equal to 0.5% of the image's width.
 * Useful for denoising images by applying a low-pass filter. Sped up by a 2-D FFT.
 *
 * @async
 * @function gaussianBlur
-* @param {Object} options - The input options.
-* @param {Uint8ClampedArray} options.pixels - The image pixel data (flat RGBA array).
-* @param {number} options.width - The width of the image.
-* @param {number} options.height - The height of the image.
-* @param {number} [options.sigma_pixels=width*0.005] - Standard deviation of the Gaussian blur (default=width*0.005; 5% of width).
+* @param {GaussianBlurOptions} options - The input options.
 * @returns {Promise<Uint8ClampedArray>} The blurred image pixels.
 * @throws {Error} If the WASM function fails or memory allocation fails.
 * @example
 * const blurred = await gaussianBlur({ pixels, width, height });
-* @todo Fix FFT zero-padding bug around edges of the image.
 * @variation Standard Gaussian blur using FFT
 * @since 0.0.0
 */
@@ -2969,13 +3266,7 @@ var gaussianBlur = async ({ pixels, width, height, sigma_pixels = width * .005 }
 *
 * @async
 * @function bilateralFilter
-* @param {Object} options - The input options.
-* @param {Uint8ClampedArray} options.pixels - The image pixel data (flat RGBA array).
-* @param {number} options.width - The width of the image.
-* @param {number} options.height - The height of the image.
-* @param {number} [options.sigma_spatial=3] - Spatial standard deviation.
-* @param {number} [options.sigma_range=50] - Range (color) standard deviation.
-* @param {number} [options.color_space=0] - Color space mode (0: CIE LAB; 1: sRGB).
+* @param {BilateralFilterOptions} options - The input options.
 * @returns {Promise<Uint8ClampedArray>} The filtered image pixels.
 * @throws {Error} If the WASM function fails.
 * @example
@@ -3001,26 +3292,26 @@ var bilateralFilter = async ({ pixels, width, height, sigma_spatial = 3, sigma_r
 	})).output.pixels;
 };
 /**
-* @summary Apply a black-biased threshold filter to reduce colors in an image.
+* @summary Apply a black-biased threshold filter to an image.
 *
 * @description
-* Apply a simple sRGB bin-based threshold on the Uint8ClampedArray image.
-* The bins in this function are determined by the `num_colors` parameter.
+* Sets a pixel to pure black when all three of its colour channels are strictly
+* below the `num_colors` cutoff; every other pixel is left untouched. Despite
+* the name (kept for backwards compatibility), `num_colors` is a per-channel
+* 0-255 brightness cutoff, not a number of output colour levels. Values of 0 or
+* less leave the image unchanged. Blackened pixels have their alpha channel
+* set to an opaque 255.
 *
 * @async
 * @function blackThreshold
-* @param {Object} options - The input options.
-* @param {Uint8ClampedArray} options.pixels - The image pixel data (flat RGBA array).
-* @param {number} options.width - The width of the image.
-* @param {number} options.height - The height of the image.
-* @param {number} options.num_colors - Number of colors to reduce the image to.
+* @param {BlackThresholdOptions} options - The input options.
 * @returns {Promise<Uint8ClampedArray>} The thresholded image pixels.
 * @throws {Error} If the WASM function fails.
 * @example
 * const thresholded = await blackThreshold({ pixels, width, height, num_colors: 16 });
-* @see {@link https://en.wikipedia.org/wiki/Color_quantization|Color Quantization Wiki}
+* @see {@link https://en.wikipedia.org/wiki/Thresholding_(image_processing)|Thresholding Wiki}
 * @todo Support different bias levels for black/white thresholds.
-* @variation Black-biased threshold with customizable number of colors
+* @variation Black-biased threshold with customizable brightness cutoff
 * @since 0.0.0
 */
 var blackThreshold = async ({ pixels, width, height, num_colors }) => {
@@ -3039,28 +3330,106 @@ var blackThreshold = async ({ pixels, width, height, num_colors }) => {
 	})).output.pixels;
 };
 /**
+* Options for inverting an image.
+* @typedef {Object} InvertOptions
+* @property {Uint8ClampedArray} pixels - The image pixel data (flat RGBA array).
+* @property {number} width - The width of the image.
+* @property {number} height - The height of the image.
+*/
+/**
+* @summary Invert the RGB color channels of an image using WASM.
+*
+* @description
+* Takes an RGBA `Uint8ClampedArray` and replaces each red, green, and blue
+* channel value with `255 - value`. The alpha channel is preserved.
+*
+* @async
+* @function invertImage
+* @param {InvertOptions} options - The input image and its dimensions.
+* @returns {Promise<Uint8ClampedArray>} The inverted image pixels.
+* @throws {Error} If dimensions or pixel buffer are invalid, or if the WASM function fails.
+* @example
+* const inverted = await invertImage({ pixels, width, height });
+* @since 0.4.3
+*/
+var invertImage = async ({ pixels, width, height }) => {
+	return (await callWasm({
+		funcName: "invert_image",
+		args: {
+			pixels,
+			width,
+			height
+		},
+		bufferKeys: [{
+			key: "pixels",
+			type: "Uint8ClampedArray"
+		}]
+	})).output.pixels;
+};
+/**
+* Options for applying thresholding to an image.
+* @typedef {Object} ThresholdOptions
+* @property {Uint8ClampedArray} pixels - The image pixel data (flat RGBA array).
+* @property {number} width - The width of the image.
+* @property {number} height - The height of the image.
+* @property {number} num_thresholds - The number of thresholds to apply.
+*/
+/**
+* @summary Apply thresholding to an image using WASM.
+*
+* @description
+* Quantizes the RGB channels using the requested number of thresholds. When
+* `num_thresholds` is 0 or less, the image is returned unchanged.
+*
+* @async
+* @function thresholdImage
+* @param {ThresholdOptions} options - The input image, dimensions, and threshold count.
+* @returns {Promise<Uint8ClampedArray>} The thresholded image pixels.
+* @throws {Error} If dimensions or pixel buffer are invalid, or if the WASM function fails.
+* @example
+* const thresholded = await thresholdImage({ pixels, width, height, num_thresholds: 4 });
+* @since 0.4.3
+*/
+var thresholdImage = async ({ pixels, width, height, num_thresholds }) => {
+	validateBuffer({
+		key: "pixels",
+		type: "Uint8ClampedArray",
+		value: pixels,
+		width,
+		height
+	});
+	if (num_thresholds <= 0) return pixels.slice();
+	return (await callWasm({
+		funcName: "threshold_image",
+		args: {
+			pixels,
+			width,
+			height,
+			num_thresholds
+		},
+		bufferKeys: [{
+			key: "pixels",
+			type: "Uint8ClampedArray"
+		}]
+	})).output.pixels;
+};
+/**
 * @summary Cluster pixels using the K-Means algorithm in WASM.
 *
 * @description
 * Apply a standard K-Means clustering algorithm to the input image in the specified `color_space`
-* (default is 0: CIE LAB, but 1: sRGB can be use) using pre-specified maximum color and iteration counts.
+* (default is 0: CIE LAB, but 1: sRGB can be used) using pre-specified maximum color and iteration counts.
 * You can provide the `out_pixels` and `out_labels` arrays,
 * however this is atypical in JavaScript (since it is modified in-place and you will need to allocate a sufficiently large array),
 * so it is recommended to use the default arguments and returns.
+* The CPU implementation stops early when no pixel changes cluster. The WebGPU implementation
+* runs for `max_iter` iterations without an early-stop check.
 *
 * @async
 * @function kmeans
-* @param {Object} options - The input options.
-* @param {Uint8ClampedArray} options.pixels - Original image pixels.
-* @param {Uint8ClampedArray} [options.out_pixels=new Uint8ClampedArray(pixels.length)] - Output pixels array.
-* @param {Int32Array} [options.out_labels=new Int32Array(pixels.length/4)] - Output labels array.
-* @param {number} options.width - Image width.
-* @param {number} options.height - Image height.
-* @param {number} options.num_colors - Number of color clusters.
-* @param {number} [options.max_iter=100] - Maximum number of iterations.
-* @param {number} [options.color_space=0] - Color space mode.
-* @returns {Promise<{pixels: Uint8ClampedArray, labels: Int32Array}>} Clustered pixels and labels.
-* @throws {Error} If the WASM function fails or iterations do not converge.
+* @param {KMeansOptions} options - The input options.
+* @returns {Promise<KMeansResult>} Clustered pixels and labels.
+* @throws {Error} If the WASM function fails.
 * @example
 * const { pixels: clusteredPixels, labels } = await kmeans({ pixels, width, height, num_colors: 8 });
 * @variation K-means clustering with default color space
@@ -3107,14 +3476,8 @@ var kmeans = async ({ pixels, out_pixels = new Uint8ClampedArray(pixels.length),
 *
 * @async
 * @function findContours
-* @param {Object} options - The input options.
-* @param {Uint8ClampedArray} options.pixels - Original image pixels.
-* @param {Int32Array} options.labels - Label array from clustering (e.g., K-Means) or segmentation.
-* @param {number} options.width - Image width.
-* @param {number} options.height - Image height.
-* @param {number} [options.min_area=100] - Minimum area of a region to be considered a contour.
-* @param {number} [options.min_thickness=10] - Minimum thickness of a region to be considered a contour.
-* @returns {Promise<{svg: string}>} Generated SVG.
+* @param {FindContoursOptions} options - The input options.
+* @returns {Promise<SvgResult>} Generated SVG.
 * @throws {Error} If the WASM function fails or input labels are invalid.
 * @example
 * const { svg } = await findContours({ pixels, labels, width, height });
@@ -3150,21 +3513,11 @@ var findContours = async ({ pixels, labels, width, height, min_area = 100, min_t
 *
 * @async
 * @function imageToSvg
-* @param {Object} options - The input options.
-* @param {Uint8ClampedArray} options.pixels - Original image pixels.
-* @param {number} options.width - Image width.
-* @param {number} options.height - Image height.
-* @param {number} [options.sigma_spatial=3] - Spatial standard deviation.
-* @param {number} [options.sigma_range=50] - Range (color) standard deviation.
-* @param {number} [options.num_colors=16] - Number of color clusters.
-* @param {number} [options.max_iter=100] - Maximum number of iterations.
-* @param {number} [options.min_area=100] - Minimum area of a region to be considered a contour.
-* @param {number} [options.min_thickness=10] - Minimum thickness of a region to be considered a contour.
-* @param {number} [options.color_space=0] - Color space mode.
-* @returns {Promise<{svg: string}>} Generated SVG.
-* @throws {Error} If the WASM function fails or input labels are invalid.
+* @param {ImageToSvgOptions} options - The input options.
+* @returns {Promise<SvgResult>} Generated SVG.
+* @throws {Error} If the WASM function fails.
 * @example
-* const { svg } = await findContours({ pixels, labels, width, height });
+* const { svg } = await imageToSvg({ pixels, width, height });
 * @variation Convert a raster image (e.g., PNG, JPG) into an SVG.
 * @since 0.0.0
 */
@@ -3190,7 +3543,6 @@ var imageToSvg = async ({ pixels, width, height, sigma_spatial = 3, sigma_range 
 		returnType: "string"
 	})).returnValue };
 };
-//#endregion
-export { bilateralFilter, blackThreshold, findContours, gaussianBlur, imageToSvg, imageToUint8ClampedArray, kmeans, terminateWasmModule };
+export { bilateralFilter, blackThreshold, findContours, gaussianBlur, imageToSvg, imageToUint8ClampedArray, invertImage, kmeans, terminateWasmModule, thresholdImage };
 
 //# sourceMappingURL=img2num.js.map

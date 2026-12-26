@@ -4,6 +4,9 @@ URL: https://img2num.dev/docs/js/usage
 
 ## Basic Usage
 
+TypeScript
+The examples below are valid JavaScript and valid TypeScript once you replace the `/* your image */` placeholder with an image-data expression: the package ships built-in type declarations, so `img2num` imports are typed with no extra setup. For a strict-TypeScript Node.js example, see the [console-ts-esm example app](https://github.com/Ryan-Millard/Img2Num/tree/main/example-apps/console-ts-esm) .
+
 Img2Num runs in both the **browser** and **Node.js** . The conversion functions (e.g., `imageToSvg` , `bilateralFilter` , `kmeans` , `findContours` , and others) are identical across environments - the only difference is how you obtain the RGBA pixel buffer they operate on. The package automatically resolves the right WASM build for your environment via its `exports` map, so the `img2num` import is the same in both cases.
 
 Basic usage
@@ -51,7 +54,10 @@ const { pixels, width, height } = await imageToUint8ClampedArray(imageFile);
 ```
 
 See how we use it
-See our [`html-js` example application's code](https://github.com/Ryan-Millard/Img2Num/blob/main/example-apps/html-js/index.html)
+See our `html-js` example applications - we have three `html-js` examples that share the same code ( [`template.html`](https://github.com/Ryan-Millard/Img2Num/blob/main/example-apps/html-js/template.html) and [`shared/app.js`](https://github.com/Ryan-Millard/Img2Num/blob/main/example-apps/html-js/shared/app.js) ):
+- [ESM variant](/example-apps/esm/)
+- [IIFE variant](/example-apps/iife/)
+- [UMD variant](/example-apps/iife/)
 
 ### Node.js
 
@@ -83,6 +89,12 @@ const { width, height } = info;
 
 `fs.readFile` is insufficient
 Reading the file with `fs.readFile` alone is not enough - the bytes must be decoded into raw RGBA format.
+
+See how we use it
+See our `console-js` example applications -
+- [ESM variant](https://github.com/Ryan-Millard/Img2Num/blob/main/example-apps/console-js-esm/index.mjs)
+- [CommonJS variant](https://github.com/Ryan-Millard/Img2Num/blob/main/example-apps/console-js-cjs/index.cjs)
+- [TypeScript ESM variant](https://github.com/Ryan-Millard/Img2Num/blob/main/example-apps/console-ts-esm/index.ts)
 
 ## 2. Raster toSVG
 

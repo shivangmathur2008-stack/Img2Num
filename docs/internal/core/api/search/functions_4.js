@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['kmeans_0',['kmeans',['../namespaceimg2num.html#ae73563e9dd25a8dd2120fd519ef87abd',1,'img2num']]]
+  ['format_0',['format',['../classgpu_1_1Texture.html#ad5ad5a589655b309555a50026c2c3e27',1,'gpu::Texture']]]
 ];
